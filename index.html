@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Labs</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Course Labs 📚</h1>
+
+      <div id="courses">
+        <button class="course-btn" onclick="showLabs('CPCS-202')">
+          CPCS 202
+        </button>
+        <button class="course-btn" onclick="showLabs('CPCS-203')">
+          CPCS 203
+        </button>
+        <button class="course-btn" onclick="showLabs('CPCS-204')">
+          CPCS 204
+        </button>
+        <button class="course-btn" onclick="showLabs('CPIT-252')">
+          CPIT 252
+        </button>
+        <button class="course-btn" onclick="showLabs('CPIT-305')">
+          CPIT 305
+        </button>
+        <button class="course-btn" onclick="showLabs('CPIT-405')">
+          CPIT 405
+        </button>
+      </div>
+
+      <div id="labsView" class="labs-container">
+        <h2 id="courseTitle" style="color: #667eea; margin-bottom: 20px"></h2>
+        <div id="labsList"></div>
+        <button class="back-btn" onclick="showCourses()">
+          ← Back to Courses
+        </button>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+      function showLabs(courseName) {
+        document.getElementById("courses").style.display = "none";
+        document.getElementById("labsView").classList.add("active");
+        document.getElementById("courseTitle").textContent =
+          courseName.replace("-", " ") + " Labs";
+
+        const labsList = document.getElementById("labsList");
+        labsList.innerHTML = "";
+
+        const courseConfig = labsConfig[courseName];
+        const numLabs = courseConfig.count;
+
+        for (let i = 1; i <= numLabs; i++) {
+          const labConfig = courseConfig.labs[i] || {};
+          const labItem = document.createElement("div");
+          labItem.className = "lab-item";
+
+          const hasPDF = labConfig.pdf !== undefined;
+          const hasAnswers =
+            labConfig.answers !== undefined && labConfig.answers !== null;
+
+          labItem.innerHTML = `
+                    <div class="lab-title">Lab ${i}</div>
+                    <div class="lab-buttons">
+                        <button class="pdf-btn" 
+                                onclick="openPDF('${courseName}', ${i})" 
+                                ${!hasPDF ? "disabled" : ""}>
+                            LAB File${!hasPDF ? " (Not Available)" : ""}
+                        </button>
+                        <button class="answer-btn" 
+                                onclick="openAnswers('${courseName}', ${i})" 
+                                ${!hasAnswers ? "disabled" : ""}>
+                            ✓ Lab Answers${
+                              !hasAnswers ? " (Not Available)" : ""
+                            }
+                        </button>
+                    </div>
+                `;
+          labsList.appendChild(labItem);
+        }
+      }
+
+      function showCourses() {
+        document.getElementById("courses").style.display = "block";
+        document.getElementById("labsView").classList.remove("active");
+      }
+
+      function openPDF(course, labNum) {
+        const labConfig = labsConfig[course].labs[labNum];
+        if (!labConfig || !labConfig.pdf) return;
+
+        if (labConfig.pdf === "local") {
+          // Open local PDF file
+          const pdfPath = `./courses/${course}/Lab-${labNum}/${course}_Lab${labNum}.pdf`;
+          window.open(pdfPath, "_blank");
+        } else {
+          // Open online PDF
+          window.open(labConfig.pdf, "_blank");
+        }
+      }
+
+      function openAnswers(course, labNum) {
+        const labConfig = labsConfig[course].labs[labNum];
+        if (!labConfig || !labConfig.answers) return;
+
+        if (labConfig.answers === "local") {
+          // Open local solution folder
+          const solutionPath = `./courses/${course}/Lab-${labNum}/Solution_Lab-${labNum}/`;
+          window.open(solutionPath, "_blank");
+        } else {
+          // Open online answers
+          window.open(labConfig.answers, "_blank");
+        }
+      }
+    </script>
+  </body>
+</html>
