@@ -32,7 +32,7 @@
       </div>
 
       <div id="labsView" class="labs-container">
-        <h2 id="courseTitle" style="color: #667eea; margin-bottom: 20px"></h2>
+        <h2 id="courseTitle"></h2>
         <div id="labsList"></div>
         <button class="back-btn" onclick="showCourses()">
           ← Back to Courses
@@ -109,8 +109,8 @@
 
         if (labConfig.answers === "local") {
           // Open local solution folder
-          const solutionPath = `./courses/${course}/Lab-${labNum}/Solution_Lab-${labNum}/`;
-          window.open(solutionPath, "_blank");
+          const solutionPath = `./courses/${course}/Lab-${labNum}/Solution_Lab-${labNum}/index.html`;
+          window.open(solutionPath, "_self");
         } else {
           // Open online answers
           window.open(labConfig.answers, "_blank");
