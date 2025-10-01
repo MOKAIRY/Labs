@@ -219,6 +219,94 @@ const labsConfig = {
       },
     },
   },
-  "CPIT-305": { count: 10, labs: {} },
-  "CPIT-405": { count: 10, labs: {} },
+  "CPIT-305": {
+    count: 8,
+    labs: {
+      1: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-1/",
+        answers: "https://cpit305.gitlab.io/labs/lab-1/",
+      },
+      2: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-2/",
+        answers: "https://cpit305.gitlab.io/labs/lab-2/",
+      },
+      3: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-3/",
+        answers: "https://cpit305.gitlab.io/labs/lab-3/",
+      },
+      4: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-4/",
+        answers: "https://cpit305.gitlab.io/labs/lab-4/",
+      },
+      5: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-5/",
+        answers: "https://cpit305.gitlab.io/labs/lab-5/",
+      },
+      6: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-6/",
+        answers: "https://cpit305.gitlab.io/labs/lab-6/",
+      },
+      7: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-7/",
+        answers: "https://cpit305.gitlab.io/labs/lab-7/",
+      },
+      8: {
+        pdf: "https://cpit305.gitlab.io/labs/lab-8/",
+        answers: "https://cpit305.gitlab.io/labs/lab-8/",
+      },
+    },
+  },
+  "CPIT-405": {
+    count: 10,
+    labs: {
+      1: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-1/",
+        answers: "https://youtu.be/ZguU2wYp-BA",
+      },
+      2: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-2/",
+        answers: null,
+      },
+      3: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-3/",
+        answers: null,
+      },
+      4: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-4/",
+        answers: null,
+      },
+      5: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-5/",
+        answers: null,
+      },
+      6: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-6/",
+        answers: null,
+      },
+      7: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-7/",
+        answers: null,
+      },
+      8: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-8/",
+        answers: null,
+      },
+      9: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-9/",
+        answers: null,
+      },
+      10: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-10/",
+        answers: null,
+      },
+      11: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-11/",
+        answers: null,
+      },
+      12: {
+        pdf: "http://cpit405.gitlab.io/labs/lab-12/",
+        answers: null,
+      },
+    },
+  },
 };
