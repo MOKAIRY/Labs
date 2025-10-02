@@ -97,7 +97,7 @@ const labsConfig = {
       },
       11: {
         pdf: "local",
-        answers: null,
+        answers: "local",
       },
       12: {
         pdf: "local",

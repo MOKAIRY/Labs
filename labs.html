@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Labs</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 id="pageTitle">Course Labs</h1>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">← Back to Courses</a>
+        </div>
+      </header>
+
+      <div id="labsView" class="labs-container">
+        <h2 id="courseTitle"></h2>
+        <div id="labsList"></div>
+        <button class="back-btn" onclick="window.location.href='index.html'">
+          Back to Courses
+        </button>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+      function getCourseFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get("course");
+      }
+
+      function loadLabs() {
+        const courseName = getCourseFromURL();
+
+        if (!courseName) {
+          window.location.href = "index.html";
+          return;
+        }
+
+        document.getElementById(
+          "pageTitle"
+        ).textContent = `${courseName.replace("-", " ")} Labs`;
+
+        const labsList = document.getElementById("labsList");
+        labsList.innerHTML = "";
+
+        const courseConfig = labsConfig[courseName];
+
+        if (!courseConfig) {
+          labsList.innerHTML =
+            "<p style='text-align: center; font-size: xx-large;'>Course not found.</p>";
+          return;
+        }
+
+        const numLabs = courseConfig.count;
+
+        for (let i = 1; i <= numLabs; i++) {
+          const labConfig = courseConfig.labs[i];
+          const labItem = document.createElement("div");
+          labItem.className = "lab-item";
+
+          const hasPDF = labConfig.pdf !== undefined;
+          const hasAnswers =
+            labConfig.answers !== undefined && labConfig.answers !== null;
+
+          labItem.innerHTML = `
+                    <div class="lab-title">Lab ${i}</div>
+                    <div class="lab-buttons">
+                        <button class="pdf-btn" onclick="openPDF('${courseName}', ${i})" ${
+            !hasPDF ? "disabled" : ""
+          }>
+                            LAB File${!hasPDF ? " - Not Available" : ""}
+                        </button>
+                        <button class="answer-btn" onclick="openAnswers('${courseName}', ${i})" ${
+            !hasAnswers ? "disabled" : ""
+          }>
+                            ✓ Lab Answers${
+                              !hasAnswers ? " - Not Available" : ""
+                            }
+                        </button>
+                    </div>
+                `;
+
+          labsList.appendChild(labItem);
+        }
+      }
+
+      function openPDF(course, labNum) {
+        const labConfig = labsConfig[course].labs[labNum];
+
+        if (!labConfig || !labConfig.pdf) return;
+
+        if (labConfig.pdf === "local") {
+          const pdfPath = `./courses/${course}/Lab-${labNum}/${course}_Lab${labNum}.pdf`;
+          window.open(pdfPath, "_blank");
+        } else {
+          window.open(labConfig.pdf, "_blank");
+        }
+      }
+
+      function openAnswers(course, labNum) {
+        const labConfig = labsConfig[course].labs[labNum];
+
+        if (!labConfig || !labConfig.answers) return;
+
+        if (labConfig.answers === "local") {
+          const solutionPath = `./courses/${course}/Lab-${labNum}/Solutions/index.html`;
+          window.open(solutionPath, "_self");
+        } else {
+          window.open(labConfig.answers, "_blank");
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", loadLabs);
+    </script>
+  </body>
+</html>
